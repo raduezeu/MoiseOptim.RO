@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoiseOptim.RO - Professional PC Optimization</title>
+    <meta name="description" content="Transform your computer into a maximum performance machine. Professional PC optimization services.">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Lucide React Icons as SVG components
+        const Cpu = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
+            </svg>
+        );
+
+        const Zap = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+        );
+
+        const Settings = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        );
+
+        const Shield = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+        );
+
+        const CheckCircle = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+        );
+
+        const ArrowRight = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+            </svg>
+        );
+
+        const Menu = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        );
+
+        const X = (props) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        );
+
+        function MoiseOptimWebsite() {
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            const services = [
+                {
+                    icon: <Zap className="w-8 h-8" />,
+                    title: "Performance Optimization",
+                    description: "Boost gaming performance by 50-150 FPS and significantly improve system responsiveness"
+                },
+                {
+                    icon: <Settings className="w-8 h-8" />,
+                    title: "Cleaning & Maintenance",
+                    description: "Remove unnecessary files and optimize your operating system"
+                },
+                {
+                    icon: <Shield className="w-8 h-8" />,
+                    title: "Enhanced Security",
+                    description: "Install and configure security solutions for maximum protection"
+                },
+                {
+                    icon: <Cpu className="w-8 h-8" />,
+                    title: "Hardware Upgrade",
+                    description: "Recommendations and installation of components for peak performance"
+                }
+            ];
+
+            const benefits = [
+                "Faster system startup",
+                "Elimination of lags and freezes",
+                "Optimized storage space",
+                "Reduced component temperatures",
+                "Extended lifespan",
+                "Improved gaming performance"
+            ];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm z-50 border-b border-blue-500/20">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-16">
+                                <div className="flex items-center space-x-2">
+                                    <Cpu className="w-8 h-8 text-blue-400" />
+                                    <span className="text-xl font-bold">MoiseOptim<span className="text-blue-400">.RO</span></span>
+                                </div>
+                                
+                                <div className="hidden md:flex space-x-8">
+                                    <a href="#servicii" className="hover:text-blue-400 transition">Services</a>
+                                    <a href="#beneficii" className="hover:text-blue-400 transition">Benefits</a>
+                                    <a href="#tools" className="hover:text-blue-400 transition">Tools</a>
+                                    <a href="#contact" className="hover:text-blue-400 transition">Contact</a>
+                                </div>
+
+                                <button 
+                                    className="md:hidden"
+                                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                                >
+                                    {mobileMenuOpen ? <X /> : <Menu />}
+                                </button>
+                            </div>
+                        </div>
+
+                        {mobileMenuOpen && (
+                            <div className="md:hidden bg-slate-800 border-t border-blue-500/20">
+                                <div className="px-4 py-4 space-y-3">
+                                    <a href="#servicii" className="block hover:text-blue-400 transition">Services</a>
+                                    <a href="#beneficii" className="block hover:text-blue-400 transition">Benefits</a>
+                                    <a href="#tools" className="block hover:text-blue-400 transition">Tools</a>
+                                    <a href="#contact" className="block hover:text-blue-400 transition">Contact</a>
+                                </div>
+                            </div>
+                        )}
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+                        <div className="max-w-7xl mx-auto text-center">
+                            <div className="inline-block mb-4 px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-full">
+                                <span className="text-blue-400 text-sm font-semibold">🚀 Professional PC Optimization</span>
+                            </div>
+                            
+                            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
+                                MoiseOptim.RO
+                            </h1>
+                            
+                            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                                Transform your computer into a maximum performance machine
+                            </p>
+                            
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                                <a 
+                                    href="#contact" 
+                                    className="group px-8 py-4 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition flex items-center space-x-2"
+                                >
+                                    <span>Request Optimization</span>
+                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition" />
+                                </a>
+                                <a 
+                                    href="https://discord.gg/yNppYtT2qb" 
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-8 py-4 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg font-semibold transition"
+                                >
+                                    Join our Discord
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Services Section */}
+                    <section id="servicii" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl font-bold text-center mb-4">Our Services</h2>
+                            <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+                                Complete optimization solutions for maximum performance
+                            </p>
+                            
+                            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {services.map((service, index) => (
+                                    <div 
+                                        key={index}
+                                        className="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-xl border border-blue-500/20 hover:border-blue-500/50 transition transform hover:-translate-y-1"
+                                    >
+                                        <div className="text-blue-400 mb-4">{service.icon}</div>
+                                        <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
+                                        <p className="text-gray-400">{service.description}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Benefits Section */}
+                    <section id="beneficii" className="py-20 px-4 sm:px-6 lg:px-8">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl font-bold text-center mb-4">Why MoiseOptim?</h2>
+                            <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+                                Concrete benefits after optimization
+                            </p>
+                            
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {benefits.map((benefit, index) => (
+                                    <div 
+                                        key={index}
+                                        className="flex items-start space-x-3 bg-slate-800/30 p-4 rounded-lg"
+                                    >
+                                        <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+                                        <span className="text-lg">{benefit}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Tools Section */}
+                    <section id="tools" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl font-bold text-center mb-4">Our Optimization Tools</h2>
+                            <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+                                Professional tools for automated and manual optimization
+                            </p>
+                            
+                            <div className="grid md:grid-cols-2 gap-8">
+                                <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl border border-blue-500/20 hover:border-blue-500/50 transition">
+                                    <div className="flex items-center space-x-3 mb-4">
+                                        <Settings className="w-10 h-10 text-blue-400" />
+                                        <h3 className="text-2xl font-bold">MoiseGUI</h3>
+                                    </div>
+                                    <p className="text-gray-400 mb-6">
+                                        Interactive optimization tool with graphical interface for manual control and customization
+                                    </p>
+                                    <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700 mb-4">
+                                        <code className="text-green-400 text-sm break-all">
+                                            irm "https://gist.githubusercontent.com/raduezeu/69b8406f62420e2eff5939888b2946a2/raw/17813d29906226fc46be86953ec332ac45274d31/MoiseGUI.ps1" | iex
+                                        </code>
+                                    </div>
+                                    <ul className="space-y-2 text-gray-300">
+                                        <li className="flex items-start">
+                                            <CheckCircle className="w-5 h-5 text-green-400 mr-2 flex-shrink-0 mt-0.5" />
+                                            <span>Manual optimization control</span>
+                                        </li>
+                                        <li className="flex items-start">
+                                            <CheckCircle className="w-5 h-5 text-green-400 mr-2 flex-shrink-0 mt-0.5" />
+                                            <span>Advanced customization options</span>
+                                        </li>
+                                        <li className="flex items-start">
+                                            <CheckCircle className="w-5 h-5 text-green-400 mr-2 flex-shrink-0 mt-0.5" />
+                                            <span>User-friendly interface</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl border border-purple-500/20 hover:border-purple-500/50 transition">
+                                    <div className="flex items-center space-x-3 mb-4">
+                                        <Zap className="w-10 h-10 text-purple-400" />
+                                        <h3 className="text-2xl font-bold">MoiseGUI AUTO</h3>
+                                    </div>
+                                    <p className="text-gray-400 mb-6">
+                                        Automated optimization tool that applies all optimizations with a single click
+                                    </p>
+                                    <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700 mb-4">
+                                        <code className="text-green-400 text-sm break-all">
+                                            irm "https://gist.githubusercontent.com/raduezeu/d41e9ba6de22c0203d2bc5da854c517c/raw/9e925998dc383661f48588fdbf2bfc4817bf7a4c/MoiseGUIAUTO.ps1" | iex
+                                        </code>
+                                    </div>
+                                    <ul className="space-y-2 text-gray-300">
+                                        <li className="flex items-start">
+                                            <CheckCircle className="w-5 h-5 text-green-400 mr-2 flex-shrink-0 mt-0.5" />
+                                            <span>Fully automated process</span>
+                                        </li>
+                                        <li className="flex items-start">
+                                            <CheckCircle className="w-5 h-5 text-green-400 mr-2 flex-shrink-0 mt-0.5" />
+                                            <span>One-click optimization</span>
+                                        </li>
+                                        <li className="flex items-start">
+                                            <CheckCircle className="w-5 h-5 text-green-400 mr-2 flex-shrink-0 mt-0.5" />
+                                            <span>Perfect for beginners</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className="mt-8 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-6">
+                                <div className="flex items-start space-x-3">
+                                    <Shield className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-yellow-400 mb-2">Important Notes:</h4>
+                                        <ul className="text-gray-300 space-y-1 text-sm">
+                                            <li>• Run PowerShell as Administrator</li>
+                                            <li>• Create a system restore point before optimization</li>
+                                            <li>• Close all important applications before running</li>
+                                            <li>• Tools are safe and tested on multiple systems</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+                        <div className="max-w-3xl mx-auto text-center">
+                            <h2 className="text-4xl font-bold mb-4">Ready to Optimize?</h2>
+                            <p className="text-gray-400 mb-8 text-lg">
+                                Contact us for a free evaluation and see how we can transform your computer
+                            </p>
+                            
+                            <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-8 rounded-2xl border border-blue-500/30">
+                                <div className="space-y-4">
+                                    <div className="flex items-center justify-center space-x-2 text-blue-400">
+                                        <Cpu className="w-6 h-6" />
+                                        <span className="text-2xl font-bold">MoiseOptim.RO</span>
+                                    </div>
+                                    
+                                    <p className="text-gray-300">
+                                        Join our community on Discord for quick support and exclusive offers
+                                    </p>
+                                    
+                                    <a 
+                                        href="https://discord.gg/yNppYtT2qb"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-block px-8 py-4 bg-indigo-600 hover:bg-indigo-700 rounded-lg font-semibold transition mt-4"
+                                    >
+                                        Join Discord
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-8 px-4 sm:px-6 lg:px-8 border-t border-blue-500/20">
+                        <div className="max-w-7xl mx-auto text-center text-gray-400">
+                            <p>© 2024 MoiseOptim.RO - Professional Computer Optimization</p>
+                            <p className="mt-2 text-sm">Olteniţa, Călăraşi County, Romania</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<MoiseOptimWebsite />, document.getElementById('root'));
+    </script>
+</body>
+</html>
